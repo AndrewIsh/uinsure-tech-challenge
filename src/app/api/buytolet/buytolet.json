@@ -1,0 +1,76 @@
+{
+    "questions": [
+        {
+
+            "key": "propertyType",
+            "displayText": "Type of property",
+            "type": "Choice",
+            "isRequired": true,
+            "answer": {
+            "key": "propertyType",
+            "type": "String",
+            "values": [
+                {
+                "label": "Terraced House",
+                "value": "TerracedHouse"
+                },
+                {
+                "label": "Detached House",
+                "value": "DetachedHouse"
+                },
+                {
+                "label": "Semi Detached House",
+                "value": "SemiDetachedHouse"
+                },
+                {
+                "label": "Terraced Bungalow",
+                "value": "TerracedBungalow"
+                }
+            ]
+            }
+        },
+        {
+            "key": "numberOfBedrooms",
+            "displayText": "Number of bedrooms",
+            "type": "Choice",
+            "isRequired": true,
+            "answer": {
+            "key": "numberOfBedrooms",
+            "type": "Number",
+            "values": [
+                {
+                "label": "1 Bedroom",
+                "value": "1"
+                },
+                {
+                "label": "2 Bedrooms",
+                "value": "2"
+                },
+                {
+                "label": "3 Bedrooms",
+                "value": "3"
+                },
+                {
+                "label": "4 Bedrooms",
+                "value": "4"
+                },
+                {
+                "label": "5 Bedrooms",
+                "value": "5"
+                },
+                {
+                "label": "6 Bedrooms",
+                "value": "6"
+                }
+            ]
+            }
+        },
+        {
+            "key": "IsPropertyLetToStudents",
+            "displayText": "Is the property let to students",
+            "type": "Boolean",
+            "isRequired": true,
+            "answer": null
+        }
+    ]
+}

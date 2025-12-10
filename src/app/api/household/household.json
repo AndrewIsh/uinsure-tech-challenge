@@ -1,0 +1,104 @@
+{
+    "questions": [
+        {
+
+            "key": "propertyType",
+            "displayText": "Type of property",
+            "type": "Choice",
+            "isRequired": true,
+            "answer": 
+            {
+                "key": "propertyType",
+                "type": "String",
+                "values": [
+                    {
+                    "label": "Terraced House",
+                    "value": "TerracedHouse"
+                    },
+                    {
+                    "label": "Detached House",
+                    "value": "DetachedHouse"
+                    },
+                    {
+                    "label": "Semi Detached House",
+                    "value": "SemiDetachedHouse"
+                    },
+                    {
+                    "label": "Terraced Bungalow",
+                    "value": "TerracedBungalow"
+                    }
+                ]
+            }
+        },
+        {
+            "key": "numberOfBedrooms",
+            "displayText": "Number of bedrooms",
+            "type": "Choice",
+            "isRequired": true,
+            "answer": 
+            {
+                "key": "numberOfBedrooms",
+                "type": "Number",
+                "values": [
+                    {
+                    "label": "1 Bedroom",
+                    "value": "1"
+                    },
+                    {
+                    "label": "2 Bedrooms",
+                    "value": "2"
+                    },
+                    {
+                    "label": "3 Bedrooms",
+                    "value": "3"
+                    },
+                    {
+                    "label": "4 Bedrooms",
+                    "value": "4"
+                    },
+                    {
+                    "label": "5 Bedrooms",
+                    "value": "5"
+                    },
+                    {
+                    "label": "6 Bedrooms",
+                    "value": "6"
+                    }
+                ]
+            }
+        },
+        {
+            "key": "yearOfConstruction",
+            "displayText": "Number of bedrooms",
+            "type": "Choice",
+            "isRequired": true,
+            "answer": 
+            {
+                "key": "yearOfConstruction",
+                "type": "Number",
+                "values": [
+                    {
+                        "label": "Pre 1750",
+                        "value": "1700"
+                      },
+                      {
+                        "label": "Between 1750 and 1799",
+                        "value": "1750"
+                      },
+                      {
+                        "label": "Between 1800 and 1899",
+                        "value": "1800"
+                      },
+                      {
+                        "label": "Between 1900 and 1999",
+                        "value": "1900"
+                      },
+                      {
+                        "label": "2000 onwards",
+                        "value": "2000"
+                      }                      
+                ]
+            }
+        }
+    ]
+}
