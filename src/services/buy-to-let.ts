@@ -1,12 +1,12 @@
 import axios from 'axios';
 import type { AxiosResponse } from 'axios';
 import { apiUrl } from '@/core/constants';
-import { FormResponse } from './types';
+import { FormDefinition } from './types';
 
-export const getBuyToLet = async (): Promise<FormResponse> => {
-  const url = `${apiUrl}/buy-to-let`;
+export const getBuyToLet = async (): Promise<FormDefinition> => {
+  const url = `${apiUrl}/buytolet`;
 
   return axios
     .get(url)
-    .then((response: AxiosResponse<FormResponse>) => response.data);
+    .then((response: AxiosResponse<FormDefinition>) => response.data);
 };

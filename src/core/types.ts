@@ -1,5 +1,8 @@
+import * as yup from 'yup';
+
 export type QuestionType = 'Choice' | 'Boolean';
 export type QuestionAnswerType = 'String' | 'Number';
+export type PossibleFormValues = string | number | boolean | null;
 
 export interface Question {
   key: string;
@@ -19,3 +22,16 @@ export interface QuestionOption {
   label: string;
   value: string;
 }
+
+export type FormSchema =
+  | Record<string, yup.AnySchema>
+  | yup.ObjectSchema<
+      {
+        [x: string]: never;
+      },
+      yup.AnyObject,
+      {
+        [x: string]: yup.AnySchema;
+      },
+      ''
+    >;

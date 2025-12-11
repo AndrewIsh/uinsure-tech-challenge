@@ -1,13 +1,14 @@
-import { FormResponse } from '@/services/types';
-import { QueryObserverResult, RefetchOptions } from '@tanstack/react-query';
+import { FormSchema } from '@/core/types';
+import { FormDefinition } from '@/services/types';
 
-export interface UseForms {
-  buyToLetForm?: FormResponse;
-  fetchBuyToLetForm: (
-    options?: RefetchOptions | undefined
-  ) => Promise<QueryObserverResult<FormResponse, Error>>;
-  householdForm?: FormResponse;
-  fetchHouseholdForm: (
-    options?: RefetchOptions | undefined
-  ) => Promise<QueryObserverResult<FormResponse, Error>>;
+export interface UseHousehold {
+  emptyForm?: FormDefinition;
+  schema?: FormSchema;
+  householdForm?: FormDefinition;
+}
+
+export interface UseBuyToLet {
+  emptyForm?: FormDefinition;
+  schema?: FormSchema;
+  buyToLetForm?: FormDefinition;
 }

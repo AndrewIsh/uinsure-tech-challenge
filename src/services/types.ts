@@ -1,5 +1,5 @@
 import { Question } from '@/core/types';
 
-export interface FormResponse {
-  questions: Question[];
+export interface FormDefinition {
+  questions?: Question[];
 }
