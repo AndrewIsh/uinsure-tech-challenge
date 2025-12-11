@@ -4,12 +4,11 @@ import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
 import FormHelperText from '@mui/material/FormHelperText';
 import Checkbox from '@mui/material/Checkbox';
-import { PossibleFormValues, Question } from '@/core/types';
+import { Question } from '@/core/types';
 
 const Boolean = ({
   question,
   control,
-  defaultValue,
   errors
 }: {
   // TODO: Remove 'any', used in this case to avoid building the
@@ -17,7 +16,6 @@ const Boolean = ({
   question: Question;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   control: Control<any, object, any>;
-  defaultValue: PossibleFormValues;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   errors: FieldErrors<any>;
 }) => {
@@ -26,16 +24,10 @@ const Boolean = ({
       <Controller
         name={question.key}
         control={control}
-        render={({ field: { onChange, value = defaultValue } }) => (
+        render={({ field: { onChange, value = false } }) => (
           <Box sx={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             <Typography variant='body1'>{question.displayText}</Typography>
-            <Checkbox
-              checked={value}
-              onChange={onChange}
-              slotProps={{
-                input: { 'aria-label': 'controlled' }
-              }}
-            />
+            <Checkbox checked={value} onChange={onChange} />
             {question.isRequired && <Box component='span'>*</Box>}
           </Box>
         )}

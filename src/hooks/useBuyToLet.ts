@@ -6,15 +6,15 @@ import populateEmptyForm from '@/helpers/populate-empty-form';
 import { UseBuyToLet } from './types';
 
 const useBuyToLet = () => {
-  const { data: buyToLetForm } = useQuery({
+  const { data: form } = useQuery({
     queryKey: [queryKeys.buyToLetForm],
     queryFn: getBuyToLet
   });
 
   return {
-    emptyForm: populateEmptyForm(buyToLetForm),
-    schema: buildYupSchema(buyToLetForm),
-    buyToLetForm
+    emptyForm: populateEmptyForm(form),
+    schema: buildYupSchema(form),
+    form
   } satisfies UseBuyToLet;
 };
 

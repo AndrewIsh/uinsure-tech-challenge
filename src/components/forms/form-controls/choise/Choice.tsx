@@ -4,12 +4,11 @@ import Box from '@mui/material/Box';
 import Autocomplete from '@mui/material/Autocomplete';
 import TextField from '@mui/material/TextField';
 import FormHelperText from '@mui/material/FormHelperText';
-import { PossibleFormValues, Question, QuestionOption } from '@/core/types';
+import { Question, QuestionOption } from '@/core/types';
 
 const Choice = ({
   question,
   control,
-  defaultValue,
   errors
 }: {
   // TODO: Remove 'any', used in this case to avoid building the
@@ -17,7 +16,6 @@ const Choice = ({
   question: Question;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   control: Control<any, object, any>;
-  defaultValue: PossibleFormValues;
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   errors: FieldErrors<any>;
 }) => {
@@ -70,7 +68,6 @@ const Choice = ({
             </Box>
           );
         }}
-        defaultValue={defaultValue}
       />
 
       {errors[question.key] && (

@@ -46,5 +46,5 @@ export interface PropertyDetails {
 export interface YourDetails {
   firstName: string;
   lastName: string;
-  dateOfBirth: Date | null;
+  dateOfBirth: Date;
 }

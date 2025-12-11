@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useState } from 'react';
 import { useForm, Controller } from 'react-hook-form';
 import { useSearchParams, useRouter } from 'next/navigation';
 import { yupResolver } from '@hookform/resolvers/yup';
@@ -9,32 +10,41 @@ import Typography from '@mui/material/Typography';
 import FormControl from '@mui/material/FormControl';
 import TextField from '@mui/material/TextField';
 import FormHelperText from '@mui/material/FormHelperText';
-import SubmitCancel from '@/components/forms/form-controls/SubmitCancel';
+import SubmitCancel from '@/components/forms/form-controls/submit-cancel';
 import { YourDetails as YourDetailsType } from '@/core/types';
 import schema from './schema';
 
 const YourDetails = () => {
+  const emptyFormData: YourDetailsType = {
+    firstName: '',
+    lastName: '',
+    dateOfBirth: new Date()
+  };
+
+  const [formData, setFormData] = useState<YourDetailsType>(emptyFormData);
+
   const searchParams = useSearchParams();
   const router = useRouter();
 
-  const emptyForm: YourDetailsType = {
-    firstName: '',
-    lastName: '',
-    dateOfBirth: null
-  };
+  useEffect(() => {
+    const storedData = localStorage.getItem('your-details');
+    if (storedData) {
+      const formData = JSON.parse(storedData) as YourDetailsType;
+      setFormData({
+        ...formData,
+        dateOfBirth: new Date(formData.dateOfBirth)
+      });
+    }
+  }, []);
 
   const {
     control,
     formState: { errors },
-    trigger
-  } = useForm({
-    // For some reason the Yup schema is not being properly inferred here,
-    // although dateOfBirth is nullable, the resulting type is Date, rather
-    // than Date | null. So I'm casting to any to avoid the type issue,
-    // ordinarily I would investigate further, but to save time I'm adding the cast.
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    resolver: yupResolver(schema) as any,
-    defaultValues: emptyForm,
+    trigger,
+    watch
+  } = useForm<YourDetailsType>({
+    resolver: yupResolver(schema),
+    values: formData,
     mode: 'all'
   });
 
@@ -42,13 +52,21 @@ const YourDetails = () => {
     trigger().then((isValid) => {
       if (!isValid) return;
 
+      // TODO: The new React compiler is complaining that 'watch' might
+      // be incompatible due to the new auto memoization.
+      // Ordinarily I would investigate further,
+      // but I'm going to suppress the warning for now
+      // eslint-disable-next-line react-hooks/incompatible-library
+      const data = watch();
+      localStorage.setItem('your-details', JSON.stringify(data));
+
       const policyType = searchParams.get('policy-type');
       switch (policyType) {
         case 'household':
-          router.push('/household');
+          router.push('/property-details?policy-type=household');
           break;
         case 'buy-to-let':
-          router.push('/buy-to-let');
+          router.push('/property-details?policy-type=buy-to-let');
           break;
         default:
           router.push('/');
@@ -121,6 +139,8 @@ const YourDetails = () => {
           render={({ field: { onChange, value, ref } }) => (
             <Box sx={{ display: 'flex', gap: '10px' }}>
               <DatePicker
+                sx={{ flex: 1 }}
+                slotProps={{ textField: { size: 'small' } }}
                 value={value}
                 onChange={onChange}
                 inputRef={ref}
@@ -131,7 +151,7 @@ const YourDetails = () => {
             </Box>
           )}
         />
-        {errors.lastName && (
+        {errors.dateOfBirth && (
           <FormHelperText sx={{ color: 'error.main', marginLeft: '0px' }}>
             <>{errors.dateOfBirth?.message}</>
           </FormHelperText>

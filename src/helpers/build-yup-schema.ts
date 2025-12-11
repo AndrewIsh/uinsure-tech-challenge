@@ -11,8 +11,6 @@ const buildYupSchema = (formDefinition?: FormDefinition) => {
 
     if (question.type === 'Boolean') {
       validator = yup.boolean();
-      if (question.isRequired)
-        validator = validator.required(`"${question.displayText}" is required`);
       schema[question.key] = validator;
       return;
     }
@@ -33,10 +31,11 @@ const buildYupSchema = (formDefinition?: FormDefinition) => {
           )
           .oneOf(numberValues, `Please specify "${question.displayText}"`);
 
-        if (question.isRequired)
+        if (question.isRequired) {
           validator = validator.required(
             `"${question.displayText}" is required`
           );
+        }
       }
 
       if (answerType === 'String') {
@@ -47,10 +46,11 @@ const buildYupSchema = (formDefinition?: FormDefinition) => {
           .string()
           .oneOf(stringValues, `Please specify "${question.displayText}"`);
 
-        if (question.isRequired)
+        if (question.isRequired) {
           validator = validator.required(
             `"${question.displayText}" is required`
           );
+        }
       }
 
       schema[question.key] = validator;

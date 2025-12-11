@@ -6,15 +6,15 @@ import populateEmptyForm from '@/helpers/populate-empty-form';
 import { UseHousehold } from './types';
 
 const useHousehold = () => {
-  const { data: householdForm } = useQuery({
+  const { data: form } = useQuery({
     queryKey: [queryKeys.householdForm],
     queryFn: getHousehold
   });
 
   return {
-    emptyForm: populateEmptyForm(householdForm),
-    schema: buildYupSchema(householdForm),
-    householdForm
+    emptyForm: populateEmptyForm(form),
+    schema: buildYupSchema(form),
+    form
   } satisfies UseHousehold;
 };
 
