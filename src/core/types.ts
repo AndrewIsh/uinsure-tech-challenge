@@ -35,3 +35,16 @@ export type FormSchema =
       },
       ''
     >;
+
+export interface PropertyDetails {
+  address1: string;
+  address2: string;
+  address3: string;
+  postcode: string;
+}
+
+export interface YourDetails {
+  firstName: string;
+  lastName: string;
+  dateOfBirth: Date | null;
+}

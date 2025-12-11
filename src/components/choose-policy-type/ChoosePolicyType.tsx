@@ -16,10 +16,10 @@ const ChoosePolicyType = () => {
         To start, please choose the policy type you require:
       </Typography>
       <Box sx={{ display: 'flex', flex: 1, gap: '20px' }}>
-        <Link href='/household'>
+        <Link href='/your-details?policy-type=household'>
           <Typography variant='h2'>Household</Typography>
         </Link>
-        <Link href='/buy-to-let'>
+        <Link href='/your-details?policy-type=buy-to-let'>
           <Typography variant='h2'>Buy to let</Typography>
         </Link>
       </Box>

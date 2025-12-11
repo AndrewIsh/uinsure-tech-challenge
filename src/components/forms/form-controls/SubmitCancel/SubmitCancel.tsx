@@ -1,9 +1,16 @@
+import { ReactNode } from 'react';
 import Link from 'next/link';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Typography from '@mui/material/Typography';
 
-const SubmitCancel = ({ isValid }: { isValid: boolean }) => (
+const SubmitCancel = ({
+  submit,
+  label = 'Submit'
+}: {
+  submit: () => void;
+  label?: ReactNode;
+}) => (
   <Box
     sx={{
       display: 'flex',
@@ -18,8 +25,8 @@ const SubmitCancel = ({ isValid }: { isValid: boolean }) => (
           Cancel
         </Typography>
       </Link>
-      <Button variant='contained' type='submit' disabled={!isValid}>
-        Submit
+      <Button variant='contained' onClick={submit}>
+        {label}
       </Button>
     </Box>
   </Box>
