@@ -85,7 +85,7 @@ const PropertyDetails = () => {
       if (!isValid || !policyType) return;
 
       localStorage.setItem(policyType, JSON.stringify(data));
-      console.log('Form submitted:', data);
+      router.push(`/summary?policy-type=${policyType}`);
     });
   };
 

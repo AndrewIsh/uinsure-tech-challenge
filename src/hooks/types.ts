@@ -1,8 +1,9 @@
-import { FormSchema } from '@/core/types';
 import { FormDefinition } from '@/services/types';
+import { Household } from '@/components/forms/household/types';
+import { FormSchema } from '@/core/types';
 
 export interface UseHousehold {
-  emptyForm?: FormDefinition;
+  emptyForm?: Household;
   schema?: FormSchema;
   form?: FormDefinition;
 }
