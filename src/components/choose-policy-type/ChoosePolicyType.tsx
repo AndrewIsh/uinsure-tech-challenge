@@ -1,8 +1,17 @@
-import Link from 'next/link';
+'use client';
+
+import { useRouter } from 'next/navigation';
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
+import Button from '@mui/material/Button';
 
 const ChoosePolicyType = () => {
+  const router = useRouter();
+
+  const route = (policyType: string) => {
+    router.push(`/your-details?policy-type=${policyType}`);
+  };
+
   return (
     <Box
       sx={{
@@ -16,12 +25,12 @@ const ChoosePolicyType = () => {
         To start, please choose the policy type you require:
       </Typography>
       <Box sx={{ display: 'flex', flex: 1, gap: '20px' }}>
-        <Link href='/your-details?policy-type=household'>
-          <Typography variant='h2'>Household</Typography>
-        </Link>
-        <Link href='/your-details?policy-type=buy-to-let'>
-          <Typography variant='h2'>Buy to let</Typography>
-        </Link>
+        <Button variant='contained' onClick={() => route('household')}>
+          Household
+        </Button>
+        <Button variant='contained' onClick={() => route('buy-to-let')}>
+          Buy to let
+        </Button>
       </Box>
     </Box>
   );
