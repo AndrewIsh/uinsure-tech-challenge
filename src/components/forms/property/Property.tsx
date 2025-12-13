@@ -24,6 +24,7 @@ const Property = ({
           render={({ field: { onChange, value, ref } }) => (
             <Box sx={{ display: 'flex', gap: '10px' }}>
               <TextField
+                name='address1'
                 sx={{ flex: 1 }}
                 size='small'
                 value={value}
@@ -47,6 +48,7 @@ const Property = ({
           control={control}
           render={({ field: { onChange, value, ref } }) => (
             <TextField
+              name='address2'
               size='small'
               value={value}
               onChange={(event) => onChange(event.target.value)}
@@ -62,6 +64,7 @@ const Property = ({
           control={control}
           render={({ field: { onChange, value, ref } }) => (
             <TextField
+              name='address3'
               size='small'
               value={value}
               onChange={(event) => onChange(event.target.value)}
@@ -78,6 +81,7 @@ const Property = ({
           render={({ field: { onChange, value, ref } }) => (
             <Box sx={{ display: 'flex', gap: '10px' }}>
               <TextField
+                name='postcode'
                 sx={{ flex: 1 }}
                 size='small'
                 value={value}

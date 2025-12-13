@@ -47,6 +47,7 @@ const Choice = ({
                 }
                 renderInput={(params) => (
                   <TextField
+                    name={question.key}
                     {...params}
                     placeholder={question.displayText}
                     inputRef={ref}
@@ -54,7 +55,7 @@ const Choice = ({
                 )}
                 renderOption={(props, option) => {
                   return (
-                    <li {...props} key={option.value}>
+                    <li {...props} key={option.value} data-test={option.value}>
                       {option.label}
                     </li>
                   );

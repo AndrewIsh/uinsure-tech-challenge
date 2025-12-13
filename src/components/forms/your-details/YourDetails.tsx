@@ -91,6 +91,7 @@ const YourDetails = () => {
           render={({ field: { onChange, value, ref } }) => (
             <Box sx={{ display: 'flex', gap: '10px' }}>
               <TextField
+                name='firstName'
                 sx={{ flex: 1 }}
                 size='small'
                 value={value}
@@ -115,6 +116,7 @@ const YourDetails = () => {
           render={({ field: { onChange, value, ref } }) => (
             <Box sx={{ display: 'flex', gap: '10px' }}>
               <TextField
+                name='lastName'
                 sx={{ flex: 1 }}
                 size='small'
                 value={value}
@@ -139,6 +141,7 @@ const YourDetails = () => {
           render={({ field: { onChange, value, ref } }) => (
             <Box sx={{ display: 'flex', gap: '10px' }}>
               <DatePicker
+                name='dateOfBirth'
                 sx={{ flex: 1 }}
                 slotProps={{ textField: { size: 'small' } }}
                 value={value}
